@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Legacy Rock Co. — One-of-a-kind Stone</title>
+<style>
+  :root{
+    --bg:#fbf8f3;
+    --card:#fff;
+    --accent:#7a5a3e;
+    --muted:#7b7b7b;
+    --green:#34623f;
+    --shadow: 0 6px 24px rgba(45,40,30,0.08);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+
+    /* Mini-gallery inside the REVEAL panel */
+    .reveal .rm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+}
+.reveal .tile img,
+.reveal .tile video {
+  height: 120px;            /* smaller than main gallery */
+  width: 100%;
+  object-fit: cover;
+}
+  }
+  html,body{height:100%; margin:0; background:linear-gradient(180deg,#fbf8f3 0%, #f0ece6 100%); color:var(--accent);}
+  .wrap{max-width:900px; margin:40px auto; padding:28px;}
+  header{display:flex;align-items:center;gap:18px}
+  .logo{
+    width:84px; height:84px; background:linear-gradient(135deg,#e7e2da,#d9d3c7);
+    border-radius:14px; display:flex; align-items:center; justify-content:center;
+    box-shadow: var(--shadow);
+    border:1px solid rgba(0,0,0,0.04);
+    font-weight:700; color:var(--accent);
+  }
+  h1{margin:.2rem 0 0; font-size:1.6rem; letter-spacing:-0.02em}
+  p.lead{margin:6px 0 16px; color:var(--muted)}
+  .grid{display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:start;}
+  .card{background:var(--card); padding:20px; border-radius:12px; box-shadow:var(--shadow); border:1px solid rgba(0,0,0,0.03);}
+  .product{
+    display:flex; gap:18px; align-items:center;
+  }
+  .rock{
+    width:180px; height:140px; border-radius:12px; background:
+      radial-gradient(circle at 30% 20%, #cdbba8, #b69a7d 20%, #7b6250 70%);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.09);
+    display:flex; align-items:center; justify-content:center; font-size:48px;
+    transform: rotate(-6deg);
+  }
+  .meta h2{margin:0; font-size:1.15rem}
+  .meta .price{color:var(--green); font-weight:700; margin-top:8px}
+  .note{white-space:pre-wrap; font-family:Georgia, "Times New Roman", serif; background:#fff8f1; padding:14px; border-radius:8px; border:1px dashed rgba(0,0,0,0.04); color:#6b4f3b}
+  .btn{display:inline-block; margin-top:14px; padding:10px 16px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; cursor:pointer; border:none; font-weight:600}
+  .reveal{margin-top:16px; display:flex; gap:10px; align-items:center}
+  .small{font-size:.9rem; color:var(--muted)}
+  /* Reveal overlay */
+  .overlay{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(15,12,10,0.5); opacity:0; pointer-events:none; transition:all .25s ease;
+  }
+  .overlay.show{opacity:1; pointer-events:auto}
+  .overlay .panel{background:var(--card); padding:28px; border-radius:12px; max-width:520px; box-shadow:0 30px 80px rgba(0,0,0,0.45)}
+  .reveal-title{font-size:1.6rem; margin:0 0 8px; color:var(--accent)}
+  .apology{margin-top:8px; color:var(--muted)}
+  footer{margin-top:22px; color:var(--muted); font-size:.85rem}
+  .credit{font-size:.8rem; color:#9b8f84; margin-top:8px}
+  @media (max-width:840px){
+    .grid{grid-template-columns:1fr; }
+    .rock{width:140px;height:110px}
+  }
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">LRCo</div>
+      <div>
+        <h1>Legacy Rock Co.</h1>
+        <p class="lead">Hand-selected stones with generations of character — ethically passed down from our family yard to yours.</p>
+      </div>
+    </header>
+
+    <main class="grid" role="main">
+      <section class="card">
+        <div class="product">
+          <div class="rock" aria-hidden="true">🪨</div>
+          <div class="meta">
+            <h2>“Heirloom Hearthstone” — Lot #0041</h2>
+            <div class="price">$114.99</div>
+            <div class="credit">Limited release • 1 of 1</div>
+
+            <p style="margin-top:12px; color:var(--muted);">This exact rock was curated by our family (three cats approved)! Comes with provenance card and complimentary 10% discount code.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="note">
+<strong>Thank you for supporting our family craft—</strong>
+
+We hand-select all our stones from very small family plots, located on a hillside on the North American east coast. The rock's story spans three generations of careful neglect and one very mindful mowing. Each stone is lovingly inspected by our cousins, and gently wiped with a paper towel, then softly brushed of all blemishes.
+
+May it bring gravitas to your mantle, a sense of deliberate acquisition, and excellent conversation when you inevitably explain how much you paid.
+          </div>
+          <div class="reveal">
+            <button class="btn" id="revealBtn">REVEAL</button>
+            <div class="small">Click to reveal the origin story (and a note from the founder)</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" aria-labelledby="aboutTitle">
+        <h3 id="aboutTitle">Founder’s Note</h3>
+        <p class="small">Legacy Rock Co. began when we realized our driveway had untapped potential. Our mission is to celebrate stone, family, and the art of slightly exaggerated pricing.</p>
+
+        <h4 style="margin-top:12px;">How this was processed</h4>
+        <ul style="color:var(--muted); padding-left:18px;">
+          <li>Selected during an afternoon of lawn avoidance</li>
+          <li>Polished with a cotton rag (maybe)</li>
+          <li>Packaged with a note on recycled paper (ink from yesterday’s printer)</li>
+        </ul>
+
+        <div style="margin-top:12px;">
+          <strong>Shipping:</strong>
+          <div class="small">Comes in a padded box with a single "packing pebble" for authenticity.</div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <strong>Care instructions</strong>
+          <div class="small">Avoid heavy cleaning. This is not a coaster.</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="wrap card" style="margin-top:18px; text-align:center;">
+      <div class="small">Legacy Rock Co. • Family-owned since sometime • <em>legacyrockco.com</em></div>
+      <div class="credit">Made with intentional modesty and a wink.</div>
+    </footer>
+  </div>
+
+  <!-- Reveal overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-hidden="true">
+    <div class="panel">
+      <div class="reveal-title">MATT CHOW</div>
+      <p style="margin-top:6px;">sorry i was bored (<strong>i'm going to try to insert some evidence</strong> but idk if it'll work).</p>
+      <p class="apology">thanks for being so patient w my antics</p>
+
+
+        <div class="reveal-media" id="revealMedia">
+  <h4 style="margin:14px 0 6px">Field Evidence</h4>
+  <div class="rm-grid">
+
+    <!-- PHOTO EXAMPLE -->
+    <div class="tile" data-type="image"
+         data-src="assets/rock_closeup.jpg"
+         data-caption="Close-up: the very rare driveway quartzite.">
+      <img src="assets/Screenshot 2025-10-01 at 4.58.19 PM.png" loading="lazy" alt="Close-up on discovery spot" />
+      <span class="badge">Photo</span>
+    </div>
+
+
+    <!-- VIDEO EXAMPLE -->
+    <div class="tile" data-type="video"
+         data-src="assets/rock_discovery.mp4"
+         data-poster="assets/rock_poster.jpg"
+         data-caption="Live discovery footage: initial sighting.">
+      <video src="assets/IMG_3043.MOV" muted playsinline preload="metadata" poster="assets/IMG_3043.MOV"></video>
+      <span class="badge">Video</span>
+    </div>
+
+    <!-- Add more tiles as needed -->
+  </div>
+</div>
+
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end">
+        <button class="btn" id="closeBtn" style="background:var(--green)">All good</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const btn = document.getElementById('revealBtn');
+  const overlay = document.getElementById('overlay');
+  const close = document.getElementById('closeBtn');
+
+  btn.addEventListener('click', () => {
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+  });
+  close.addEventListener('click', () => {
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+  });
+
+  // close overlay on Escape
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') { overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); }
+  });
+</script>
+</body>
+</html>
